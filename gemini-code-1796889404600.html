@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>統計學期末專題報告</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;      /* 深藍主色調 */
+            --secondary-color: #3b82f6;    /* 亮藍強調色 */
+            --bg-color: #f8fafc;           /* 淺灰背景 */
+            --card-bg: #ffffff;            /* 卡片白底 */
+            --text-main: #1e293b;          /* 主要文字色 */
+            --text-muted: #64748b;         /* 次要文字色 */
+            --border-color: #e2e8f0;       /* 邊框色 */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* 頁首區塊 */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .meta-info {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        /* 導覽列 */
+        nav {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.75rem 1rem;
+            text-align: center;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* 主要內容容器 */
+        .container {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* 區塊卡片設計 */
+        section {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            margin: 1.25rem 0 0.75rem;
+            color: var(--text-main);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* 摘要重點數據指標卡 */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .kpi-card {
+            background: var(--bg-color);
+            padding: 1.25rem;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .kpi-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .kpi-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* 學術風格三線表 */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        thead {
+            border-top: 2px solid var(--text-main);
+            border-bottom: 1.5px solid var(--text-main);
+            background-color: #f1f5f9;
+        }
+
+        tbody {
+            border-bottom: 2px solid var(--text-main);
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .sig {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .table-note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* 圖表展示框 */
+        .chart-box {
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            background-color: #f8fafc;
+            margin: 1.5rem 0;
+        }
+
+        .chart-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        /* 互動式頁籤按鈕 */
+        .tab-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--secondary-color);
+            background: white;
+            color: var(--secondary-color);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 頁尾 */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>【請填入你的統計報告主標題】</h1>
+        <div class="meta-info">
+            <span>課程名稱：進階應用統計學</span>
+            <span>指導教授：XXX 教授</span>
+            <span>姓名 / 學號：洪嘉駿 (學號)</span>
+            <span>日期：2026 年 12 月</span>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#intro">1. 研究背景與目的</a>
+        <a href="#method">2. 資料與統計方法</a>
+        <a href="#results">3. 實證分析結果</a>
+        <a href="#conclusion">4. 結論與建議</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- 第一部分：研究背景 -->
+        <section id="intro">
+            <h2>1. 研究背景與目的</h2>
+            <p>
+                在此處簡述你的研究動機、問題意識以及核心研究假說（Hypotheses）。例如：本研究旨在探討變數 A 與變數 B 之間是否存在顯著相關性，並進一步檢驗控制變數 C 後的影響效果。
+            </p>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-value">N = 350</div>
+                    <div class="kpi-label">有效樣本數</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">α = 0.05</div>
+                    <div class="kpi-label">顯著水準設定</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">R² = 0.68</div>
+                    <div class="kpi-label">模型解釋力</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二部分：資料與方法 -->
+        <section id="method">
+            <h2>2. 資料來源與統計方法</h2>
+            <h3>2.1 資料來源與樣本篩選</h3>
+            <p>
+                說明資料取得管道（如：政府開放資料平台、臨床回溯性資料庫或問卷調查）、資料收集期間，以及遺漏值（Missing Values）與離群值（Outliers）的處理方式。
+            </p>
+            <h3>2.2 統計分析工具與檢定方法</h3>
+            <p>
+                本研究使用 <strong>R / Python / SPSS</strong>（請保留你使用的工具）進行資料清理與統計分析。連續變數以平均數 ± 標準差（Mean ± SD）或中位數與四分位距（Median, IQR）表示；類別變數以次數與百分比（n, %）呈現。雙變項分析採用獨立樣本 t 檢定與卡方檢定，多變項分析則建立多元線性迴歸 / 羅吉斯迴歸模型。
+            </p>
+        </section>
+
+        <!-- 第三部分：分析結果 -->
+        <section id="results">
+            <h2>3. 實證分析結果</h2>
+            
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab('desc-tab', this)">描述性統計</button>
+                <button class="tab-btn" onclick="switchTab('reg-tab', this)">迴歸模型結果</button>
+            </div>
+
+            <!-- 頁籤 1：描述性統計表格 -->
+            <div id="desc-tab" class="tab-content active">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>變數名稱</th>
+                                <th>實驗組 (n = 175)</th>
+                                <th>對照組 (n = 175)</th>
+                                <th>檢定統計量</th>
+                                <th>p-value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>年齡 (歲)</td>
+                                <td>45.2 ± 11.4</td>
+                                <td>44.8 ± 12.1</td>
+                                <td>t = 0.32</td>
+                                <td>0.749</td>
+                            </tr>
+                            <tr>
+                                <td>關鍵指標 X</td>
+                                <td>128.5 ± 15.2</td>
+                                <td>114.0 ± 14.8</td>
+                                <td>t = 9.04</td>
+                                <td class="sig">&lt; 0.001***</td>
+                            </tr>
+                            <tr>
+                                <td>事件發生率 (%)</td>
+                                <td>42 (24.0%)</td>
+                                <td>19 (10.9%)</td>
+                                <td>χ² = 10.48</td>
+                                <td class="sig">0.001**</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="table-note">註：* p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001。</div>
+                </div>
+            </div>
+
+            <!-- 頁籤 2：迴歸分析表格 -->
+            <div id="reg-tab" class="tab-content">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>自變數</th>
+                                <th>迴歸係數 (β)</th>
+                                <th>標準誤 (SE)</th>
+                                <th>95% 信賴區間</th>
+                                <th>p-value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>截距項 (Intercept)</td>
+                                <td>12.45</td>
+                                <td>3.10</td>
+                                <td>[6.35, 18.55]</td>
+                                <td class="sig">&lt; 0.001***</td>
+                            </tr>
+                            <tr>
+                                <td>主要預測變數 X1</td>
+                                <td>2.84</td>
+                                <td>0.42</td>
+                                <td>[2.01, 3.67]</td>
+                                <td class="sig">&lt; 0.001***</td>
+                            </tr>
+                            <tr>
+                                <td>干擾變數 X2</td>
+                                <td>-0.15</td>
+                                <td>0.18</td>
+                                <td>[-0.50, 0.20]</td>
+                                <td>0.405</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="table-note">註：模型整體 F 檢定顯著 (F = 48.2, p &lt; 0.001)。</div>
+                </div>
+            </div>
+
+            <h3>3.2 視覺化圖表分析</h3>
+            <div class="chart-box">
+                <!-- 若有圖片檔案，請將下方註解取消並替換檔名，例如 src="chart1.png" -->
+                <!-- <img src="chart1.png" alt="統計分析圖表"> -->
+                <p style="color: #64748b; margin-bottom: 0;">
+                    📊 <strong>[圖表放置區]</strong><br>
+                    可將 R 或 Python 輸出的盒鬚圖 (Boxplot)、散佈圖或 ROC 曲線圖存成 PNG 放在同一資料夾，並修改上方的 <code>&lt;img&gt;</code> 標籤即可顯示。
+                </p>
+            </div>
+        </section>
+
+        <!-- 第四部分：結論 -->
+        <section id="conclusion">
+            <h2>4. 結論與研究限制</h2>
+            <p>
+                <strong>主要發現：</strong>總結統計檢定結果是否支持研究假說，並解釋該數據在實務或學術上的意義。
+            </p>
+            <p>
+                <strong>研究限制與未來方向：</strong>說明樣本代表性、橫斷面資料無法推論因果關係，或未測量到的干擾變數（Confounders）等限制。
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 進階應用統計學期末報告 | 網頁製作：HTML5 / CSS3</p>
+    </footer>
+
+    <script>
+        function switchTab(tabId, btnElement) {
+            // 隱藏所有頁籤內容
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // 移除所有按鈕 active 狀態
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // 顯示目標頁籤並啟動按鈕樣式
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+    </script>
+</body>
+</html>
