@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>主題1｜資料匯入與處理 – 進階應用統計學期末專題</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5a69534754b34dc075d7f980428dccec.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "沒有結果",
+    "search-matching-documents-text": "符合的文件",
+    "search-copy-link-title": "複製搜尋連結",
+    "search-hide-matches-text": "隱藏其他符合的結果",
+    "search-more-match-text": "更多符合結果",
+    "search-more-matches-text": "更多符合結果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "送出",
+    "search-label": "搜尋"
+  }
+}</script>
+
+
+
+<link rel="stylesheet" href="topic-style.css">
+<script defer src="topic-scrollspy.js"></script>
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="切換側邊欄導航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./topic01.html">統計分析</a></li><li class="breadcrumb-item"><a href="./topic01.html">主題1｜資料匯入與處理</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="切換側邊欄導航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜尋" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">進階應用統計學期末專題</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜尋"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">首頁</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">統計分析</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="切換區段">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./topic01.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">主題1｜資料匯入與處理</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./topic02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">主題2｜描述統計</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./topic03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">主題3｜資料視覺化</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./topic04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">主題4｜抽樣分布與信賴區間</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./topic05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">主題5｜相關分析</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./topic06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">主題6｜t 檢定</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./topic07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">主題7｜變異數分析（ANOVA）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./topic08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">主題8｜非參數統計檢定</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./topic09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">主題9｜線性回歸分析</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./topic10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">主題10｜二元羅吉斯回歸分析</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">本頁目錄</h2>
+   
+  <ul>
+  <li><a href="#分析目的" id="toc-分析目的" class="nav-link active" data-scroll-target="#分析目的">1.1 分析目的</a></li>
+  <li><a href="#r環境設定" id="toc-r環境設定" class="nav-link" data-scroll-target="#r環境設定">1.2 R環境設定</a></li>
+  <li><a href="#資料匯入" id="toc-資料匯入" class="nav-link" data-scroll-target="#資料匯入">1.3 資料匯入</a></li>
+  <li><a href="#資料集欄位說明" id="toc-資料集欄位說明" class="nav-link" data-scroll-target="#資料集欄位說明">1.4 資料集欄位說明</a></li>
+  <li><a href="#資料缺失值檢查" id="toc-資料缺失值檢查" class="nav-link" data-scroll-target="#資料缺失值檢查">1.5 資料缺失值檢查</a>
+  <ul class="collapse">
+  <li><a href="#結果說明" id="toc-結果說明" class="nav-link" data-scroll-target="#結果說明">結果說明</a></li>
+  </ul></li>
+  <li><a href="#監測紀錄完整性檢查" id="toc-監測紀錄完整性檢查" class="nav-link" data-scroll-target="#監測紀錄完整性檢查">1.6 監測紀錄完整性檢查</a>
+  <ul class="collapse">
+  <li><a href="#結果說明-1" id="toc-結果說明-1" class="nav-link" data-scroll-target="#結果說明-1">結果說明</a></li>
+  </ul></li>
+  <li><a href="#資料清理與型態轉換" id="toc-資料清理與型態轉換" class="nav-link" data-scroll-target="#資料清理與型態轉換">1.7 資料清理與型態轉換</a>
+  <ul class="collapse">
+  <li><a href="#結果說明-2" id="toc-結果說明-2" class="nav-link" data-scroll-target="#結果說明-2">結果說明</a></li>
+  </ul></li>
+  <li><a href="#統計分析資料建置" id="toc-統計分析資料建置" class="nav-link" data-scroll-target="#統計分析資料建置">1.8 統計分析資料建置</a>
+  <ul class="collapse">
+  <li><a href="#個人彙整資料" id="toc-個人彙整資料" class="nav-link" data-scroll-target="#個人彙整資料">1.8.1 個人彙整資料</a></li>
+  <li><a href="#每週彙整資料" id="toc-每週彙整資料" class="nav-link" data-scroll-target="#每週彙整資料">1.8.2 每週彙整資料</a></li>
+  <li><a href="#成對樣本資料" id="toc-成對樣本資料" class="nav-link" data-scroll-target="#成對樣本資料">1.8.3 成對樣本資料</a></li>
+  </ul></li>
+  <li><a href="#本章小結與研究限制" id="toc-本章小結與研究限制" class="nav-link" data-scroll-target="#本章小結與研究限制">1.9 本章小結與研究限制</a></li>
+  <li><a href="#附錄圖表重現程式碼" id="toc-附錄圖表重現程式碼" class="nav-link" data-scroll-target="#附錄圖表重現程式碼">附錄：圖表重現程式碼</a>
+  <ul class="collapse">
+  <li><a href="#表1-1-資料集欄位說明" id="toc-表1-1-資料集欄位說明" class="nav-link" data-scroll-target="#表1-1-資料集欄位說明">表1-1 資料集欄位說明</a></li>
+  <li><a href="#表1-2-資料缺失值摘要" id="toc-表1-2-資料缺失值摘要" class="nav-link" data-scroll-target="#表1-2-資料缺失值摘要">表1-2 資料缺失值摘要</a></li>
+  <li><a href="#圖1-1-缺失值分布圖" id="toc-圖1-1-缺失值分布圖" class="nav-link" data-scroll-target="#圖1-1-缺失值分布圖">圖1-1 缺失值分布圖</a></li>
+  <li><a href="#圖1-2-監測紀錄完整性" id="toc-圖1-2-監測紀錄完整性" class="nav-link" data-scroll-target="#圖1-2-監測紀錄完整性">圖1-2 監測紀錄完整性</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./topic01.html">統計分析</a></li><li class="breadcrumb-item"><a href="./topic01.html">主題1｜資料匯入與處理</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">主題1｜資料匯入與處理</h1>
+<p class="subtitle lead">Data Import and Preparation</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="分析目的" class="level2">
+<h2 class="anchored" data-anchor-id="分析目的">1.1 分析目的</h2>
+<p>本章主要目的為建立後續統計分析所需的資料基礎。</p>
+</section>
+<section id="r環境設定" class="level2">
+<h2 class="anchored" data-anchor-id="r環境設定">1.2 R環境設定</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">'00_setup.R'</span>)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="資料匯入" class="level2">
+<h2 class="anchored" data-anchor-id="資料匯入">1.3 資料匯入</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">'R/01_data_import.R'</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(athlete_raw)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8379   19</code></pre>
+</div>
+</div>
+</section>
+<section id="資料集欄位說明" class="level2">
+<h2 class="anchored" data-anchor-id="資料集欄位說明">1.4 資料集欄位說明</h2>
+<p>本研究採用 Kaggle 運動員恢復程度模擬資料集， 包含300位運動員、8,379筆每日監測紀錄及19個研究變項。 監測期間為28天，共計四週。</p>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(athlete_raw)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8379   19</code></pre>
+</div>
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(athlete_raw)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "Athlete_ID"            "Day"                   "Day_of_Week"          
+ [4] "Week"                  "Age"                   "Gender"               
+ [7] "Sport_Type"            "Training_Type"         "Training_Duration_Min"
+[10] "Training_Intensity"    "Sleep_Duration_Hours"  "Caffeine_Intake_mg"   
+[13] "Stress_Level"          "Resting_Heart_Rate"    "HRV_ms"               
+[16] "Mood_Score"            "Muscle_Soreness"       "Energy_Level"         
+[19] "Recovery_Score"       </code></pre>
+</div>
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(athlete_raw)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   8379 obs. of  19 variables:
+ $ Athlete_ID           : int  1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 ...
+ $ Day                  : int  1 2 3 4 5 6 7 8 9 10 ...
+ $ Day_of_Week          : int  1 2 3 4 5 6 7 1 2 3 ...
+ $ Week                 : int  1 1 1 1 1 1 1 2 2 2 ...
+ $ Age                  : int  28 28 28 28 28 28 28 28 28 28 ...
+ $ Gender               : chr  "Male" "Male" "Male" "Male" ...
+ $ Sport_Type           : chr  "Team Sport" "Team Sport" "Team Sport" "Team Sport" ...
+ $ Training_Type        : chr  "HIIT" "Cardio" "HIIT" "Cardio" ...
+ $ Training_Duration_Min: int  46 71 45 86 28 70 42 63 54 78 ...
+ $ Training_Intensity   : num  7.9 7 7.3 7.5 9.2 5.5 2.9 7.7 9.4 8.5 ...
+ $ Sleep_Duration_Hours : num  7.7 7.3 7.7 7.9 6.7 8.4 7.8 7.8 8 5.9 ...
+ $ Caffeine_Intake_mg   : int  270 258 214 228 0 149 217 343 216 299 ...
+ $ Stress_Level         : chr  "High" "Low" "Medium" "High" ...
+ $ Resting_Heart_Rate   : int  59 55 57 61 64 58 59 60 61 67 ...
+ $ HRV_ms               : int  75 79 77 71 62 79 73 65 68 59 ...
+ $ Mood_Score           : num  4.3 5.9 5.1 3 3.3 6.2 5.2 4.3 4.9 2.7 ...
+ $ Muscle_Soreness      : num  4.8 4 4 6.2 7.4 5.1 3.5 7.6 7.2 8 ...
+ $ Energy_Level         : num  5.9 5.8 5.6 2.7 1.1 3.1 4.1 1 1.1 1 ...
+ $ Recovery_Score       : num  51.1 63.7 71 37.2 12.3 82.3 44.5 25.1 27.4 0 ...</code></pre>
+</div>
+</div>
+<p><img src="figures/表1-1_資料集欄位說明.png" class="img-fluid"></p>
+</section>
+<section id="資料缺失值檢查" class="level2">
+<h2 class="anchored" data-anchor-id="資料缺失值檢查">1.5 資料缺失值檢查</h2>
+<p>使用 is.na() 與 colSums() 檢查各研究變項 的缺失值數量及比例。</p>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>missing_n <span class="ot">&lt;-</span> <span class="fu">colSums</span>(<span class="fu">is.na</span>(athlete_raw))</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>missing_pct <span class="ot">&lt;-</span> <span class="fu">round</span>(</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  missing_n <span class="sc">/</span> <span class="fu">nrow</span>(athlete_raw) <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="dv">2</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">names</span>(missing_n),</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Missing =</span> missing_n,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Percentage =</span> missing_pct</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>                                   Variable Missing Percentage
+Athlete_ID                       Athlete_ID       0       0.00
+Day                                     Day       0       0.00
+Day_of_Week                     Day_of_Week       0       0.00
+Week                                   Week       0       0.00
+Age                                     Age       0       0.00
+Gender                               Gender       0       0.00
+Sport_Type                       Sport_Type       0       0.00
+Training_Type                 Training_Type       0       0.00
+Training_Duration_Min Training_Duration_Min       0       0.00
+Training_Intensity       Training_Intensity       1       0.01
+Sleep_Duration_Hours   Sleep_Duration_Hours     604       7.21
+Caffeine_Intake_mg       Caffeine_Intake_mg       0       0.00
+Stress_Level                   Stress_Level       0       0.00
+Resting_Heart_Rate       Resting_Heart_Rate       0       0.00
+HRV_ms                               HRV_ms       0       0.00
+Mood_Score                       Mood_Score       0       0.00
+Muscle_Soreness             Muscle_Soreness       0       0.00
+Energy_Level                   Energy_Level       0       0.00
+Recovery_Score               Recovery_Score       0       0.00</code></pre>
+</div>
+</div>
+<p><img src="figures/表1-2_資料缺失值摘要.png" class="img-fluid"></p>
+<p><img src="figures/圖1-1_缺失值分布圖.png" class="img-fluid"></p>
+<section id="結果說明" class="level3">
+<h3 class="anchored" data-anchor-id="結果說明">結果說明</h3>
+<p>研究資料共19個變項，其中睡眠時數缺失604筆， 約占7.21%；訓練強度缺失1筆，約占0.01%。 其餘變項未發現缺失值。</p>
+<p>本研究保留原始缺失值，於個人彙整時使用有效紀錄 計算平均數，並保留有效監測天數供後續分析參考。</p>
+</section>
+</section>
+<section id="監測紀錄完整性檢查" class="level2">
+<h2 class="anchored" data-anchor-id="監測紀錄完整性檢查">1.6 監測紀錄完整性檢查</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">unique</span>(athlete_raw<span class="sc">$</span>Athlete_ID))</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 300</code></pre>
+</div>
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">duplicated</span>(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    athlete_raw[<span class="fu">c</span>(<span class="st">"Athlete_ID"</span>, <span class="st">"Day"</span>)]</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="fu">table</span>(athlete_raw<span class="sc">$</span>Athlete_ID))</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ 25  26  27  28 
+  2   4   7 287 </code></pre>
+</div>
+</div>
+<p><img src="figures/圖1-2_監測紀錄完整性.png" class="img-fluid"></p>
+<section id="結果說明-1" class="level3">
+<h3 class="anchored" data-anchor-id="結果說明-1">結果說明</h3>
+<p>本研究共包含300位運動員，其中287位具有完整 28天的監測紀錄，占95.67%。</p>
+<p>其餘13位運動員具有25至27天的監測紀錄。 經檢查，未發現相同運動員於同一天的重複紀錄。</p>
+</section>
+</section>
+<section id="資料清理與型態轉換" class="level2">
+<h2 class="anchored" data-anchor-id="資料清理與型態轉換">1.7 資料清理與型態轉換</h2>
+<p>將名目類別變項轉換為 factor， 具有順序的變項轉換為 ordered factor， 以利後續統計分析。</p>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(athlete_clean)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   8379 obs. of  19 variables:
+ $ Athlete_ID           : Factor w/ 300 levels "1000","1001",..: 1 1 1 1 1 1 1 1 1 1 ...
+ $ Day                  : int  1 2 3 4 5 6 7 8 9 10 ...
+ $ Day_of_Week          : Factor w/ 7 levels "1","2","3","4",..: 1 2 3 4 5 6 7 1 2 3 ...
+ $ Week                 : Ord.factor w/ 4 levels "1"&lt;"2"&lt;"3"&lt;"4": 1 1 1 1 1 1 1 2 2 2 ...
+ $ Age                  : int  28 28 28 28 28 28 28 28 28 28 ...
+ $ Gender               : Factor w/ 3 levels "Female","Male",..: 2 2 2 2 2 2 2 2 2 2 ...
+ $ Sport_Type           : Factor w/ 5 levels "Combat","Endurance",..: 5 5 5 5 5 5 5 5 5 5 ...
+ $ Training_Type        : Factor w/ 5 levels "Cardio","HIIT",..: 2 1 2 1 2 1 5 4 2 4 ...
+ $ Training_Duration_Min: int  46 71 45 86 28 70 42 63 54 78 ...
+ $ Training_Intensity   : num  7.9 7 7.3 7.5 9.2 5.5 2.9 7.7 9.4 8.5 ...
+ $ Sleep_Duration_Hours : num  7.7 7.3 7.7 7.9 6.7 8.4 7.8 7.8 8 5.9 ...
+ $ Caffeine_Intake_mg   : int  270 258 214 228 0 149 217 343 216 299 ...
+ $ Stress_Level         : Ord.factor w/ 3 levels "Low"&lt;"Medium"&lt;..: 3 1 2 3 3 1 2 3 3 3 ...
+ $ Resting_Heart_Rate   : int  59 55 57 61 64 58 59 60 61 67 ...
+ $ HRV_ms               : int  75 79 77 71 62 79 73 65 68 59 ...
+ $ Mood_Score           : num  4.3 5.9 5.1 3 3.3 6.2 5.2 4.3 4.9 2.7 ...
+ $ Muscle_Soreness      : num  4.8 4 4 6.2 7.4 5.1 3.5 7.6 7.2 8 ...
+ $ Energy_Level         : num  5.9 5.8 5.6 2.7 1.1 3.1 4.1 1 1.1 1 ...
+ $ Recovery_Score       : num  51.1 63.7 71 37.2 12.3 82.3 44.5 25.1 27.4 0 ...</code></pre>
+</div>
+</div>
+<p>確認資料轉換後是否產生額外缺失值。</p>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(athlete_clean)) <span class="sc">-</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">colSums</span>(<span class="fu">is.na</span>(athlete_raw))</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>           Athlete_ID                   Day           Day_of_Week 
+                    0                     0                     0 
+                 Week                   Age                Gender 
+                    0                     0                     0 
+           Sport_Type         Training_Type Training_Duration_Min 
+                    0                     0                     0 
+   Training_Intensity  Sleep_Duration_Hours    Caffeine_Intake_mg 
+                    0                     0                     0 
+         Stress_Level    Resting_Heart_Rate                HRV_ms 
+                    0                     0                     0 
+           Mood_Score       Muscle_Soreness          Energy_Level 
+                    0                     0                     0 
+       Recovery_Score 
+                    0 </code></pre>
+</div>
+</div>
+<section id="結果說明-2" class="level3">
+<h3 class="anchored" data-anchor-id="結果說明-2">結果說明</h3>
+<p>經資料型態轉換後，未產生額外缺失值， 原始資料筆數及變項數量維持不變。</p>
+</section>
+</section>
+<section id="統計分析資料建置" class="level2">
+<h2 class="anchored" data-anchor-id="統計分析資料建置">1.8 統計分析資料建置</h2>
+<p>考量同一位運動員具有多日重複監測紀錄， 不能將全部8,379筆紀錄視為相互獨立的樣本。</p>
+<p>因此依據不同統計方法，建立以下分析資料。</p>
+<section id="個人彙整資料" class="level3">
+<h3 class="anchored" data-anchor-id="個人彙整資料">1.8.1 個人彙整資料</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(athlete_summary)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 300  18</code></pre>
+</div>
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(athlete_summary)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 18
+  Athlete_ID   Age Gender Sport_Type Recorded_Days Mean_Training_Duration
+  &lt;fct&gt;      &lt;int&gt; &lt;fct&gt;  &lt;fct&gt;              &lt;int&gt;                  &lt;dbl&gt;
+1 1000          28 Male   Team Sport            28                   55.3
+2 1001          21 Male   Endurance             28                   56.8
+3 1002          30 Male   Strength              28                   59.1
+4 1003          31 Male   Team Sport            28                   57.2
+5 1004          18 Male   Team Sport            28                   48.3
+6 1005          19 Female Team Sport            28                   48.1
+# ℹ 12 more variables: Mean_Training_Intensity &lt;dbl&gt;,
+#   Mean_Sleep_Duration &lt;dbl&gt;, Mean_Caffeine_Intake &lt;dbl&gt;,
+#   Mean_Resting_Heart_Rate &lt;dbl&gt;, Mean_HRV &lt;dbl&gt;, Mean_Mood &lt;dbl&gt;,
+#   Mean_Muscle_Soreness &lt;dbl&gt;, Mean_Energy &lt;dbl&gt;, Mean_Recovery &lt;dbl&gt;,
+#   Sleep_Valid_Days &lt;int&gt;, Intensity_Valid_Days &lt;int&gt;,
+#   High_Stress_Proportion &lt;dbl&gt;</code></pre>
+</div>
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">duplicated</span>(athlete_summary<span class="sc">$</span>Athlete_ID))</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(athlete_summary))</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>             Athlete_ID                     Age                  Gender 
+                      0                       0                       0 
+             Sport_Type           Recorded_Days  Mean_Training_Duration 
+                      0                       0                       0 
+Mean_Training_Intensity     Mean_Sleep_Duration    Mean_Caffeine_Intake 
+                      0                       0                       0 
+Mean_Resting_Heart_Rate                Mean_HRV               Mean_Mood 
+                      0                       0                       0 
+   Mean_Muscle_Soreness             Mean_Energy           Mean_Recovery 
+                      0                       0                       0 
+       Sleep_Valid_Days    Intensity_Valid_Days  High_Stress_Proportion 
+                      0                       0                       0 </code></pre>
+</div>
+</div>
+<p>個人彙整資料包含300位運動員及18個變項， 每位運動員僅保留一筆彙整紀錄， 供後續以個人為分析單位的統計方法使用。</p>
+</section>
+<section id="每週彙整資料" class="level3">
+<h3 class="anchored" data-anchor-id="每週彙整資料">1.8.2 每週彙整資料</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(athlete_weekly)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1200    4</code></pre>
+</div>
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(athlete_weekly)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  Athlete_ID Week  Mean_Recovery Recorded_Days
+  &lt;fct&gt;      &lt;ord&gt;         &lt;dbl&gt;         &lt;int&gt;
+1 1000       1              51.7             7
+2 1000       2              17.4             7
+3 1000       3              28.3             7
+4 1000       4              40.1             7
+5 1001       1              48.0             7
+6 1001       2              22.9             7</code></pre>
+</div>
+</div>
+<p>每週彙整資料包含1,200筆紀錄， 由300位運動員的四週監測資料構成， 供觀察各週恢復程度的變化。</p>
+</section>
+<section id="成對樣本資料" class="level3">
+<h3 class="anchored" data-anchor-id="成對樣本資料">1.8.3 成對樣本資料</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(athlete_paired)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 300   6</code></pre>
+</div>
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(athlete_paired)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 6
+  Athlete_ID Mean_Recovery_W1 Mean_Recovery_W4 Recorded_Days_W1 Recorded_Days_W4
+  &lt;fct&gt;                 &lt;dbl&gt;            &lt;dbl&gt;            &lt;int&gt;            &lt;int&gt;
+1 1000                   51.7             40.1                7                7
+2 1001                   48.0             54.8                7                7
+3 1002                   74.7             67.4                7                7
+4 1003                   49.7             32.8                7                7
+5 1004                   75.5             79.4                7                7
+6 1005                   74.9             68.6                7                7
+# ℹ 1 more variable: Recovery_Difference &lt;dbl&gt;</code></pre>
+</div>
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(athlete_paired<span class="sc">$</span>Recovery_Difference)</span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+-43.114 -17.832 -10.614 -10.489  -2.929  20.094 </code></pre>
+</div>
+</div>
+<p>成對樣本資料包含300組配對紀錄， 以第四週減去第一週的平均恢復分數計算差值， 供成對樣本 t 檢定及 Wilcoxon 符號等級檢定使用。</p>
+</section>
+</section>
+<section id="本章小結與研究限制" class="level2">
+<h2 class="anchored" data-anchor-id="本章小結與研究限制">1.9 本章小結與研究限制</h2>
+<p>本章完成原始資料匯入、變項辨識、缺失值檢查、 監測紀錄完整性檢查、資料型態轉換及分析資料建置。</p>
+<p>研究資料具有重複測量特性，因此後續分析須依照 統計方法選擇適當的分析單位，避免違反樣本獨立性假設。</p>
+<p>此外，本研究採用模擬資料集，統計結果主要供 分析方法展示與學習使用，不宜直接推論至真實運動員族群。</p>
+<p>部分監測紀錄存在缺失情形，亦可能影響個人平均值 的代表性，後續研究應進一步評估缺失機制及其影響。</p>
+</section>
+<section id="附錄圖表重現程式碼" class="level2">
+<h2 class="anchored" data-anchor-id="附錄圖表重現程式碼">附錄：圖表重現程式碼</h2>
+<section id="表1-1-資料集欄位說明" class="level3">
+<h3 class="anchored" data-anchor-id="表1-1-資料集欄位說明">表1-1 資料集欄位說明</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>data_dictionary <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">names</span>(athlete_raw),</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Description =</span> <span class="fu">c</span>(</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"運動員編號"</span>,</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"監測天數序號"</span>,</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"星期"</span>,</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"監測週次"</span>,</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"年齡"</span>,</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"性別"</span>,</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"運動項目"</span>,</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"訓練類型"</span>,</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"訓練時間（分鐘）"</span>,</span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"訓練強度"</span>,</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"睡眠時數"</span>,</span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"咖啡因攝取量（mg）"</span>,</span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"壓力程度"</span>,</span>
+<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"靜息心率"</span>,</span>
+<span id="cb40-18"><a href="#cb40-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"心率變異度（HRV）"</span>,</span>
+<span id="cb40-19"><a href="#cb40-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"情緒評分"</span>,</span>
+<span id="cb40-20"><a href="#cb40-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"肌肉痠痛程度"</span>,</span>
+<span id="cb40-21"><a href="#cb40-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"精力程度"</span>,</span>
+<span id="cb40-22"><a href="#cb40-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"恢復分數"</span></span>
+<span id="cb40-23"><a href="#cb40-23" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb40-24"><a href="#cb40-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">Type =</span> <span class="fu">sapply</span>(</span>
+<span id="cb40-25"><a href="#cb40-25" aria-hidden="true" tabindex="-1"></a>    athlete_clean,</span>
+<span id="cb40-26"><a href="#cb40-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">function</span>(x) <span class="fu">class</span>(x)[<span class="dv">1</span>]</span>
+<span id="cb40-27"><a href="#cb40-27" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb40-28"><a href="#cb40-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">Missing =</span> <span class="fu">colSums</span>(<span class="fu">is.na</span>(athlete_raw))</span>
+<span id="cb40-29"><a href="#cb40-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb40-30"><a href="#cb40-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-31"><a href="#cb40-31" aria-hidden="true" tabindex="-1"></a>table_dictionary <span class="ot">&lt;-</span> data_dictionary <span class="sc">|&gt;</span></span>
+<span id="cb40-32"><a href="#cb40-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb40-33"><a href="#cb40-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(</span>
+<span id="cb40-34"><a href="#cb40-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"表1-1. 資料集欄位說明"</span></span>
+<span id="cb40-35"><a href="#cb40-35" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb40-36"><a href="#cb40-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(</span>
+<span id="cb40-37"><a href="#cb40-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">Variable =</span> <span class="st">"變項名稱"</span>,</span>
+<span id="cb40-38"><a href="#cb40-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">Description =</span> <span class="st">"中文說明"</span>,</span>
+<span id="cb40-39"><a href="#cb40-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">Type =</span> <span class="st">"資料型態"</span>,</span>
+<span id="cb40-40"><a href="#cb40-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">Missing =</span> <span class="st">"缺失值"</span></span>
+<span id="cb40-41"><a href="#cb40-41" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb40-42"><a href="#cb40-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-43"><a href="#cb40-43" aria-hidden="true" tabindex="-1"></a><span class="co"># 顯示表格時執行</span></span>
+<span id="cb40-44"><a href="#cb40-44" aria-hidden="true" tabindex="-1"></a><span class="co"># table_dictionary</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="表1-2-資料缺失值摘要" class="level3">
+<h3 class="anchored" data-anchor-id="表1-2-資料缺失值摘要">表1-2 資料缺失值摘要</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>missing_summary <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">names</span>(athlete_raw),</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Missing =</span> <span class="fu">colSums</span>(<span class="fu">is.na</span>(athlete_raw)),</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Percentage =</span> <span class="fu">colSums</span>(<span class="fu">is.na</span>(athlete_raw)) <span class="sc">/</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">nrow</span>(athlete_raw) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>table_missing <span class="ot">&lt;-</span> missing_summary <span class="sc">|&gt;</span></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"表1-2. 資料缺失值摘要"</span></span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">columns =</span> Percentage,</span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">decimals =</span> <span class="dv">2</span></span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(</span>
+<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">Variable =</span> <span class="st">"研究變項"</span>,</span>
+<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">Missing =</span> <span class="st">"缺失筆數"</span>,</span>
+<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">Percentage =</span> <span class="st">"缺失比例（%）"</span></span>
+<span id="cb41-21"><a href="#cb41-21" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb41-22"><a href="#cb41-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-23"><a href="#cb41-23" aria-hidden="true" tabindex="-1"></a><span class="co"># 顯示表格時執行</span></span>
+<span id="cb41-24"><a href="#cb41-24" aria-hidden="true" tabindex="-1"></a><span class="co"># table_missing</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="圖1-1-缺失值分布圖" class="level3">
+<h3 class="anchored" data-anchor-id="圖1-1-缺失值分布圖">圖1-1 缺失值分布圖</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>plot_missing <span class="ot">&lt;-</span> missing_summary <span class="sc">|&gt;</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Missing <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> <span class="fu">reorder</span>(Variable, Missing),</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> Missing</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#5485B5"</span>) <span class="sc">+</span></span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">label =</span> Missing),</span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.2</span></span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.15</span>))</span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"圖1-1. 缺失值分布圖"</span>,</span>
+<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"研究變項"</span>,</span>
+<span id="cb42-21"><a href="#cb42-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"缺失筆數"</span></span>
+<span id="cb42-22"><a href="#cb42-22" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb42-23"><a href="#cb42-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-24"><a href="#cb42-24" aria-hidden="true" tabindex="-1"></a><span class="co"># 顯示圖形時執行</span></span>
+<span id="cb42-25"><a href="#cb42-25" aria-hidden="true" tabindex="-1"></a><span class="co"># plot_missing</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="圖1-2-監測紀錄完整性" class="level3">
+<h3 class="anchored" data-anchor-id="圖1-2-監測紀錄完整性">圖1-2 監測紀錄完整性</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>顯示 R 程式碼</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>record_completeness <span class="ot">&lt;-</span> athlete_raw <span class="sc">|&gt;</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>    Athlete_ID,</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Recorded_Days"</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>    Recorded_Days,</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Athletes"</span></span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>plot_completeness <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>  record_completeness,</span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">factor</span>(Recorded_Days),</span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> Athletes</span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb43-18"><a href="#cb43-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#5485B5"</span>) <span class="sc">+</span></span>
+<span id="cb43-19"><a href="#cb43-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">label =</span> Athletes),</span>
+<span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span></span>
+<span id="cb43-22"><a href="#cb43-22" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb43-23"><a href="#cb43-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb43-24"><a href="#cb43-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.12</span>))</span>
+<span id="cb43-25"><a href="#cb43-25" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb43-26"><a href="#cb43-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb43-27"><a href="#cb43-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"圖1-2. 監測紀錄完整性"</span>,</span>
+<span id="cb43-28"><a href="#cb43-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"實際監測天數"</span>,</span>
+<span id="cb43-29"><a href="#cb43-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"運動員人數"</span></span>
+<span id="cb43-30"><a href="#cb43-30" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb43-31"><a href="#cb43-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-32"><a href="#cb43-32" aria-hidden="true" tabindex="-1"></a><span class="co"># 顯示圖形時執行</span></span>
+<span id="cb43-33"><a href="#cb43-33" aria-hidden="true" tabindex="-1"></a><span class="co"># plot_completeness</span></span></code></pre></div><button title="複製到剪貼簿" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p><a href="./index.html">返回首頁</a></p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已複製");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已複製");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
