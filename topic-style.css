@@ -168,3 +168,62 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible {
 }
 #TOC[data-topic-scrollspy] li:has(a.topic-reading)>ul.collapse {display:block}
 #TOC[data-topic-scrollspy] li:has(>a.topic-reading)>ul.collapse {display:block}
+
+/* V1.1: Match the home page's 統計分析 / 10 TOPICS group heading.
+   Keep both Quarto collapse controls operational; only their appearance changes. */
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:0 12px;
+  margin:12px 0 8px;
+  min-width:0;
+}
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container > a.sidebar-item-text.sidebar-link {
+  display:flex;
+  align-items:center;
+  flex:1 1 auto;
+  width:auto;
+  min-width:0;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  color:rgba(216,180,254,.90);
+  background:transparent;
+  box-shadow:none;
+  font-family:var(--bs-font-sans-serif);
+  font-size:11px;
+  line-height:1.5;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-decoration:none;
+}
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container > a.sidebar-item-toggle {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex:0 0 auto;
+  margin:0;
+  padding:0;
+  color:rgba(34,211,238,.70);
+  background:transparent;
+  text-decoration:none;
+  font-family:var(--bs-font-monospace);
+  font-size:10px;
+  line-height:1.5;
+  font-weight:600;
+  letter-spacing:.1em;
+  white-space:nowrap;
+}
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container > a.sidebar-item-toggle > i {
+  display:none;
+}
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container > a.sidebar-item-toggle::after {
+  content:"10 TOPICS";
+}
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container > a.sidebar-item-toggle:hover {
+  color:#67E8F9;
+}
